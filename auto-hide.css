@@ -1204,15 +1204,21 @@ body.disable-hide-right-sidebar-tabs:not(.is-mobile)
 /* COLLAPSED dock: core relocates the right toggle INTO the root tab
    bar (see DOM: it lands as the last child of the center bar's
    .workspace-tab-header-container, carrying its mod-right classes).
-   Key off that parent — the workspace state class is not dependable. */
+   Keep it IN the flex row so it sits just after the + / tab-list
+   buttons. On Mac core pins .mod-secondary to position:fixed at the
+   window's top-right, and an absolute right:8px only re-pins it to
+   the far edge of the bar. top-tabs.css centers the whole group, so
+   an in-flow toggle lands next to the tab controls. Key off the
+   parent — the workspace state class is not dependable. */
 body:not(.disable-hide-right-sidebar-tabs)
   .workspace-split.mod-root
   .workspace-tab-header-container
   > .sidebar-toggle-button.mod-secondary.mod-right {
-  position: absolute !important;
-  top: 50% !important;
-  right: 8px !important;
-  transform: translateY(-50%) !important;
+  position: relative !important;
+  inset-inline-end: auto !important;
+  top: auto !important;
+  right: auto !important;
+  transform: none !important;
 }
 
 /* Explorer Category Tabs integration */
